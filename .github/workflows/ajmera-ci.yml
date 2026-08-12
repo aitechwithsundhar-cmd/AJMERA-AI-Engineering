@@ -28,5 +28,10 @@ jobs:
           test -f README.md
           echo "README.md exists"
 
+      - name: Intentional failure test
+        run: |
+          echo "AJMERA Layer 10 failure test"
+          exit 1
+
       - name: CI success
         run: echo "AJMERA CI PASSED"

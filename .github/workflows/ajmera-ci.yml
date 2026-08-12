@@ -1,0 +1,32 @@
+name: AJMERA CI
+
+on:
+  push:
+    branches:
+      - main
+      - "test/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify AJMERA repository
+        run: |
+          echo "AJMERA CI is running"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+
+      - name: Validate README
+        run: |
+          test -f README.md
+          echo "README.md exists"
+
+      - name: CI success
+        run: echo "AJMERA CI PASSED"
